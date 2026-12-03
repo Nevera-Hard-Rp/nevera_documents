@@ -1,0 +1,6 @@
+-- Duplicate desk columns on nevera_documents_issue_journal:
+--   replaces_serial VARCHAR(16) NULL
+--   replaces_prev_status VARCHAR(16) NULL
+-- MySQL 8 has no ADD COLUMN IF NOT EXISTS. server/sv_migrate.lua checks
+-- information_schema.columns and adds a column only when the count is 0.
+-- Version 14 is recorded only after both columns exist.

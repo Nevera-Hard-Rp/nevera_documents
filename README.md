@@ -151,6 +151,8 @@ Config.WeaponTypes = {
 }
 ```
 
+**Quick test:** issue a Weapon licence to a player → Ammunation sells a pistol. `/printer_docstatus <serial> revoked <reason>` → refused. `/printer_docstatus <serial> active <reason>` → sells again. Full steps: [Docs → Official Cards](https://nevera-hard-rp.com/Nevera-Docs/#/docs/documents/official-cards).
+
 ## Selling printers, paper and toner
 
 NEVERA Documents **does not include a shop and does not set any prices.** You decide where players can buy supplies and how much they cost.

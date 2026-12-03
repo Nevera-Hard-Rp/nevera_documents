@@ -1,0 +1,5 @@
+-- Applied from server/sv_migrate.lua so MySQL 8 and MariaDB share one path.
+-- 1. RENAME nevera_dokumenti TO nevera_documents_prints only when the old table
+--    exists and the new one does not.
+-- 2. nevera_documents_issue_journal.toner becomes DECIMAL(8,3). paper stays INT.
+-- Version 15 is recorded only after both steps succeed.

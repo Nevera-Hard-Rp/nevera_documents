@@ -1,0 +1,18 @@
+# nevera_documents — example lines. Do not paste secrets into a public file.
+# Put the webhook lines in server.secrets.cfg.
+
+ensure oxmysql
+ensure ox_lib
+ensure ox_inventory
+ensure ox_target
+ensure nevera_documents
+
+add_ace group.admin nevera_documents.admin allow
+
+# Discord. Leave the value empty to disable that channel.
+set nevera_documents_webhook_cards ""
+set nevera_documents_webhook_prints ""
+set nevera_documents_webhook_alerts ""
+
+# Version check. 0 = silent. 1 = ask GitHub once on start.
+set nevera_documents_versioncheck 1
