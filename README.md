@@ -1,4 +1,3 @@
-# nevera_documents
 <p align="center">
   <img src="https://i.ibb.co/jP98Khyh/Nevera-Printers-Real-Documents-Real-Roleplay.png" alt="NEVERA Documents - Real Printers, Real Documents, Real Roleplay" width="100%">
 </p>
@@ -38,6 +37,7 @@ Place real printers in the world, load them with paper and toner, and print busi
 - **Accessories for the photo** (glasses, hat, mask, earrings, chain): `auto`, `refuse` or `allow`. Declining means no photo and no charge
 - **Who may issue:** the boss of the card's job plus appointed issuers. Issuers must be on duty
 - **First ID card desk:** an NPC at the police station issues the first ID card when no police issuer is on duty
+- **Weapon licences are police-only.** `personal_weaponlicense` unlocks buying a weapon (`licences.weapon`). `weapons_carry_license` unlocks carrying one (`licences.weapon_carry`). An active, unexpired card writes the flag. Revoke, loss, theft or expiry clears it. Ammunation does not sell the licence
 - **Expiry** per card, with a red EXPIRED stamp. Prices and validity per card in the config
 - **Your server name** printed on every card. Change it to your own server name in `config.lua` (`Config.ServerName`), with your own font, colour and effect
 - **Live hologram** on the photo of every valid card (optional seal shine)
@@ -47,6 +47,7 @@ Place real printers in the world, load them with paper and toner, and print busi
 - **6 units:** LSPD, BCSO, SAHP, SWAT, Port Police and Traffic Division
 - **Normal, Command Staff and Inspector / Detective** wallets (14 in total), **39 badges**
 - The badge and the wallet are picked from the recipient's **job and grade**. The client never chooses an image
+- The same police printer issues the weapon cards that set `licences.weapon` and `licences.weapon_carry`
 
 ### Document registry, status and history
 - Every official card has a **serial number** in a central registry
@@ -123,6 +124,33 @@ set nevera_documents_webhook_alerts "https://discord.com/api/webhooks/..."
 
 7. Restart the server. The SQL runs by itself (migrations 001–015).
 
+## Weapon licences (police only)
+
+- `personal_weaponlicense` sets `metadata.licences.weapon` (buying a weapon). `weapons_carry_license` sets `metadata.licences.weapon_carry` (carrying one)
+- The flag is `true` only while the holder has an **active, unexpired** card. Revoked, lost, stolen or expired cards clear it. A duplicate keeps it
+- The flag is re-read when the card is issued, when its status changes, on a duplicate and when the character loads. `/printer_fixlicences` refreshes it by hand
+- ox_inventory shops with `license = 'weapon'` (for example Ammunation) then sell weapons only to players with the police card
+- **To make it police-only**, remove the licence purchase point for `weapon` in `ox_inventory/data/licenses.lua`. Otherwise players can still buy the flag there
+- ESX: the flag is written to `user_licenses`
+- The issuer **picks** the category and the weapon type from `Config.WeaponLicenceCategories` and `Config.WeaponTypes`. The type list follows the chosen category. The category is only printed on the card. It does not limit the shop
+- The licence number on the card is the card serial (NR…), filled in automatically
+- Both lists are in `config.lua`. Add, remove or rename entries as you like. An empty list skips that field. A broken entry prints one warning in the console on start:
+
+```lua
+Config.WeaponLicenceCategories = {
+    { value = 'B', label = 'B - Handguns' },
+    { value = 'C', label = 'C - Long guns' },
+    { value = 'D', label = 'D - Hunting / sport' },
+    { value = 'S', label = 'S - Security' },   -- your own category
+}
+Config.WeaponTypes = {
+    B = { 'Pistol', 'Revolver' },
+    C = { 'Rifle', 'Shotgun' },
+    D = { 'Hunting rifle', 'Sport' },
+    S = { 'Pistol', 'Taser' },                 -- types for it
+}
+```
+
 ## Selling printers, paper and toner
 
 NEVERA Documents **does not include a shop and does not set any prices.** You decide where players can buy supplies and how much they cost.
@@ -148,6 +176,7 @@ Admin commands need `nevera_documents.admin`.
 | `/printer_journal` | List unfinished issues that need an admin |
 | `/printer_journal_fix [token] [reason]` | Close one journal row |
 | `/printer_fixicons [id]` | Repair old item icons for one player, or everyone online |
+| `/printer_fixlicences [id\|all] [reason]` | Re-read weapon licences from the registry for one player or everyone online |
 | `/printer_abuse` | List recent abuse alerts |
 | `/printer_goto [player id]` | Teleport to a player (or the last alert) |
 | `/printer_back` | Return to where you were before `/printer_goto` |
@@ -169,17 +198,21 @@ Server exports only answer resources listed in `Config.ExportAllowlist`. It is *
 |---|---|
 | `Config.CardTemplates` / `CardTemplateLayout` / `CardLayouts` | Cards, fields, price, validity, issuer job, positions |
 | `Config.ServerName` | Server name on every card (text, font, colour, effect) |
+| `Config.WeaponLicenceCategories` / `Config.WeaponTypes` | Lists the police pick from on weapon licences |
+| `grantsLicence` (per card) | Card that writes `metadata.licences.<key>` while it is active and not expired (`weapon`, `weapon_carry`) |
 | `Config.PhotoStudio` | Studio photo, camera, light, accessory rules |
 | `Config.PhotoHologram` | Hologram on the photo, size, optional seal shine |
 | `Config.FirstIdDesk` | Police station NPC for the first ID card |
 | `Config.DuplicateDesk` | Duplicate desk: price, limits, locations |
 | `Config.ShowCard` / `Config.QuickShow` | Show distance, cooldown, auto close, commands |
-| `Config.Verify` | Jobs that may check cards, on duty, distance |
+| `Config.Verify` | Jobs that may check cards (default `police`, `sheriff`), on duty, distance |
 | `Config.Limits` | Prints and cards per hour |
 | `Config.BadgeWallet` | Police units, ranks, badges and wallets |
 | `Config.Currency` | Money symbol and position |
 | `Config.Locale` | `en`, `hr`, `de`, `es`, `fr` |
 | `Config.Debug` | `Enabled` (debug prints) and `AllowSelfTarget` (test only). **Keep both `false` live** |
+
+> **Job names:** `issuerJob` in `Config.CardTemplates` and the jobs in `Config.BadgeWallet` are examples from the NEVERA server (`doj`, `nadzornik`, `kobre`, …). Change them to the jobs on your server.
 
 ## Version check
 
@@ -189,6 +222,7 @@ On start the server asks GitHub once whether this copy is the latest release. Tu
 
 - If the server stops in the exact millisecond between taking the money and writing the amount, or between giving the item and marking it given, an admin may need to fix that one issue with `/printer_journal`.
 - A duplicate keeps the original expiry. There is no renewal desk in 1.0.0.
+- If a weapon card expires while the player is online, the licence flag is cleared on the next character load or with `/printer_fixlicences`.
 
 ## What is open in the escrowed resource
 
