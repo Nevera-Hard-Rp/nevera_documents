@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://i.ibb.co/jP98Khyh/Nevera-Printers-Real-Documents-Real-Roleplay.png" alt="NEVERA Documents - Real Printers, Real Documents, Real Roleplay" width="100%">
+  <img src="https://i.ibb.co/zWqPYbFw/printers.png" alt="NEVERA Documents - Real Printers, Real Documents, Real Roleplay" width="100%">
 </p>
 
 # NEVERA Documents – Advanced Printers, ID & Document System for FiveM
