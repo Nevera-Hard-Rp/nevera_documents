@@ -8,9 +8,10 @@ Place real printers in the world, load them with paper and toner, and print busi
 
 **Version 1.0.0** · QBCore · Qbox · ESX · ox_inventory or qb-inventory · ox_target or qb-target · ox_lib · oxmysql
 
+🎬 Video: https://youtu.be/CSoVqb1uGVI
 📖 Docs: https://nevera-hard-rp.com/Nevera-Docs/#/docs/documents/overview
 💬 Support: https://discord.gg/MUw2uR5MZ6
-🛒 Tebex: *(link)*
+🛒 Tebex: https://nevera-rp.tebex.io/package/7873555
 
 > This repository holds the **public files only**: config, locales, install files, SQL migrations, changelog and version file.
 > The resource itself is sold on Tebex and protected with Cfx.re Asset Escrow.
