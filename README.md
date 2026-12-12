@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://i.ibb.co/zWqPYbFw/printers.png" alt="NEVERA Documents - Real Printers, Real Documents, Real Roleplay" width="100%">
+  <img src="https://i.ibb.co/jP98Khyh/Nevera-Printers-Real-Documents-Real-Roleplay.png" alt="NEVERA Documents - Real Printers, Real Documents, Real Roleplay" width="100%">
 </p>
 
 # NEVERA Documents – Advanced Printers, ID & Document System for FiveM
@@ -394,13 +394,9 @@ Server exports only answer resources listed in `Config.ExportAllowlist`. The def
 
 On start the server asks GitHub once whether this copy is the latest release. Turn it off with `set nevera_documents_versioncheck 0`.
 
-## Roadmap (free updates)
+## Updates
 
-- **1.1.0 — Document Creator:** write contracts, invoices, police reports, medical certificates and vehicle inspections in the laptop and print them on A4/A5 with a serial number, signature and stamp
-- **1.2.0 — Developer API:** issue and revoke documents from other scripts
-- **1.3.0 — Card Designer:** move fields, fonts and colours in the laptop
-
-Updates are free for every buyer. No dates: each update comes when it is finished and tested.
+All future updates and upgrades are free for every buyer.
 
 ## Known limits
 
